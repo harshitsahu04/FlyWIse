@@ -1,16 +1,14 @@
 """
-FlyWise (SkyWise by Air India) — Premium Minimal Chatbot UI
-Integrated with official SkyWise by Air India logo, dark/light mode engine,
+FlyWise: chat interface for questions about Air India policy documents.
+An academic project, not an official Air India product. Dark and light themes,
 guarded retrieval and citation verification.
 """
 
-import base64
-from pathlib import Path
 import streamlit as st
 
 # Configure page
 st.set_page_config(
-    page_title="SkyWise by Air India — Customer Support",
+    page_title="FlyWise: Air India policy assistant",
     layout="centered",
     initial_sidebar_state="collapsed"
 )
@@ -25,21 +23,6 @@ if "messages" not in st.session_state:
 if "pending_question" not in st.session_state:
     st.session_state.pending_question = None
 
-# Helper to encode logo to base64 for seamless HTML rendering
-@st.cache_data
-def get_base64_logo(dark: bool = True):
-    logo_file = "assets/skywise_logo_dark.png" if dark else "assets/skywise_logo_light.png"
-    logo_path = Path(logo_file)
-    if not logo_path.exists():
-        logo_path = Path("assets/skywise_logo_raw.png")
-    if logo_path.exists():
-        with open(logo_path, "rb") as f:
-            data = base64.b64encode(f.read()).decode("utf-8")
-            return f"data:image/png;base64,{data}"
-    return None
-
-logo_base64 = get_base64_logo(st.session_state.dark_mode)
-
 # Load Dynamic Theme (Light vs Dark)
 from ui_theme import get_theme_css
 st.markdown(get_theme_css(dark_mode=st.session_state.dark_mode), unsafe_allow_html=True)
@@ -52,26 +35,19 @@ def select_chip(q):
 
 
 # ==============================================================================
-# MINIMAL TOP NAVBAR (SkyWise by Air India Logo & Controls)
+# MINIMAL TOP NAVBAR (name and controls)
 # ==============================================================================
 col_nav_left, col_nav_right = st.columns([7.2, 2.8], vertical_alignment="center")
 
 with col_nav_left:
-    if logo_base64:
-        st.markdown(f"""
-        <div class="fw-brand">
-            <img src="{logo_base64}" class="fw-logo-img" alt="SkyWise by Air India" />
+    st.markdown("""
+    <div class="fw-brand">
+        <div>
+            <div class="fw-title">Fly<span>Wise</span></div>
+            <div class="fw-sub">Policy assistant</div>
         </div>
-        """, unsafe_allow_html=True)
-    else:
-        st.markdown("""
-        <div class="fw-brand">
-            <div>
-                <div class="fw-title">Sky<span>Wise</span></div>
-                <div class="fw-sub">by Air India</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+    </div>
+    """, unsafe_allow_html=True)
 
 with col_nav_right:
     c_theme, c_reset = st.columns([1, 1])
@@ -94,7 +70,7 @@ if len(st.session_state.messages) == 0:
     st.markdown("""
     <div class="fw-welcome">
         <div class="fw-welcome-text">
-            <strong>Namaste. Welcome to SkyWise.</strong><br/>
+            <strong>Namaste. Welcome to FlyWise.</strong><br/>
             Direct policy answers grounded in official Air India documents: Conditions of Carriage, Pet Guidelines, Cancellations & Baggage.
         </div>
         <div class="fw-badge">
@@ -173,7 +149,7 @@ for msg in st.session_state.messages:
 # ==============================================================================
 # INPUT COMPOSER
 # ==============================================================================
-user_text = st.chat_input("Ask SkyWise about baggage, cancellations, refunds, pet policies...")
+user_text = st.chat_input("Ask FlyWise about baggage, cancellations, refunds, pet policies...")
 
 active_query = None
 if st.session_state.pending_question:
@@ -246,6 +222,6 @@ if active_query:
 # ==============================================================================
 st.markdown("""
 <div class="fw-mini-footer">
-    SkyWise is an academic AI assistant grounded in Air India policy documents. Always confirm critical flight details at <a href="https://www.airindia.com" target="_blank" style="color:var(--air-red); text-decoration:none; font-weight:600;">airindia.com</a>.
+    FlyWise is an academic AI assistant grounded in Air India policy documents. Always confirm critical flight details at <a href="https://www.airindia.com" target="_blank" style="color:var(--air-red); text-decoration:none; font-weight:600;">airindia.com</a>.
 </div>
 """, unsafe_allow_html=True)

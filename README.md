@@ -1,8 +1,8 @@
-# SkyWise
+# FlyWise
 
 Answers questions about Air India's passenger policies, names the document and page it used, and says so when the documents don't cover the question.
 
-![SkyWise answering a question about hotel rooms for delayed flights](docs/answer.png)
+![FlyWise answering a question about hotel rooms for delayed flights](docs/answer.png)
 
 An academic project, not an official Air India product. The screenshots replay answers saved in the evaluation run.
 
@@ -20,7 +20,7 @@ Precision looks low partly because most questions have only one or two relevant 
 
 The test set also has 5 questions that go beyond the documents, to see whether the model declines:
 
-![SkyWise declining to state a current baggage allowance](docs/declined.png)
+![FlyWise declining to state a current baggage allowance](docs/declined.png)
 
 ## How it works
 
@@ -75,6 +75,6 @@ python evaluate_generation.py    # the 5 questions beyond the documents, uses yo
 
 The policy PDFs belong to Air India.
 
-More about the decisions behind it: [the SkyWise case study](https://harshitsahuportfolio.vercel.app/work/skywise).
+More about the decisions behind it: [the FlyWise case study](https://harshitsahuportfolio.vercel.app/work/flywise).
 
 Built by [Harshit Sahu](https://harshitsahuportfolio.vercel.app).

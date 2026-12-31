@@ -64,16 +64,9 @@ html, body, [data-testid="stAppViewContainer"], .stApp,
     gap: 14px;
 }
 
-.fw-logo-img {
-    height: 48px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-}
-
 .fw-title {
     font-family: 'Manrope', sans-serif;
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 800;
     letter-spacing: -0.3px;
     color: var(--air-red);
@@ -391,15 +384,9 @@ html, body, [data-testid="stAppViewContainer"], .stApp,
     gap: 14px;
 }
 
-.fw-logo-img {
-    height: 48px;
-    width: auto;
-    object-fit: contain;
-}
-
 .fw-title {
     font-family: 'Manrope', sans-serif;
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 800;
     letter-spacing: -0.3px;
     color: var(--air-red);
